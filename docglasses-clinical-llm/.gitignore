@@ -1,10 +1,10 @@
+# Python-generated files
 __pycache__/
-*.py[cod]
-.ipynb_checkpoints/
-.venv/
-venv/
-.env
-*.gguf
-*.safetensors
-*.bin
-.DS_Store
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
