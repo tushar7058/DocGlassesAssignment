@@ -1,0 +1,2 @@
+# Ollama Modelfile for docglasses-clinical-llm
+FROM ./model.gguf
