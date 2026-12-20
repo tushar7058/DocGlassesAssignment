@@ -1,0 +1,64 @@
+{
+  "dataset": {
+    "name": "MTS-Dialog",
+    "source_url": "https://github.com/abachaa/MTS-Dialog",
+    "commit_sha": "3ff0801933608d6f570468c13125125fb5cabdea",
+    "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+  },
+  "observed_section_labels": [
+    "ALLERGY",
+    "ASSESSMENT",
+    "CC",
+    "DIAGNOSIS",
+    "DISPOSITION",
+    "EDCOURSE",
+    "EXAM",
+    "FAM/SOCHX",
+    "GENHX",
+    "GYNHX",
+    "IMAGING",
+    "IMMUNIZATIONS",
+    "LABS",
+    "MEDICATIONS",
+    "OTHER_HISTORY",
+    "PASTMEDICALHX",
+    "PASTSURGICAL",
+    "PLAN",
+    "PROCEDURES",
+    "ROS"
+  ],
+  "raw_rows_total": 1501,
+  "split_stats": {
+    "train": {
+      "raw_rows": 1201,
+      "dropped_empty_dialogue": 0,
+      "dropped_empty_section": 0,
+      "unmapped_sections": 0,
+      "duplicate_rows_merged": 2
+    },
+    "validation": {
+      "raw_rows": 100,
+      "dropped_empty_dialogue": 0,
+      "dropped_empty_section": 0,
+      "unmapped_sections": 0,
+      "duplicate_rows_merged": 0
+    },
+    "test": {
+      "raw_rows": 200,
+      "dropped_empty_dialogue": 0,
+      "dropped_empty_section": 0,
+      "unmapped_sections": 0,
+      "duplicate_rows_merged": 0
+    }
+  },
+  "cross_split_duplicates_removed": {
+    "test": 0,
+    "validation": 0,
+    "train": 3
+  },
+  "final_counts": {
+    "test": 200,
+    "validation": 100,
+    "train": 1196
+  }
+}

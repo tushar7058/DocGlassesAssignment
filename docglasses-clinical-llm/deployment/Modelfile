@@ -1,2 +1,13 @@
-# Ollama Modelfile for docglasses-clinical-llm
-FROM ./model.gguf
+# Ollama Modelfile for docglasses-clinical-llm (Q4_K_M)
+FROM ../artifacts/gguf/clinical-notes-Q4_K_M.gguf
+
+PARAMETER temperature 0
+PARAMETER num_ctx 4096
+
+SYSTEM """You convert doctor-patient conversations into structured clinical notes.
+Use only information supported by the conversation.
+Do not diagnose, prescribe, or infer missing facts.
+Preserve uncertainty and explicit negations.
+For information not mentioned, write "Not mentioned in the conversation."
+Return only valid JSON with exactly these five string fields:
+chief_complaint, history, medications, assessment, plan."""

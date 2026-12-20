@@ -8,3 +8,45 @@ wheels/
 
 # Virtual environments
 .venv
+/openspec
+/docglasses-clinical-llm-docs
+
+# Datasets & privacy (do not commit raw or restricted data)
+data/
+*.jsonl
+
+# Model weights, checkpoints, adapters & GGUF artifacts
+artifacts/
+checkpoints/
+adapters/
+merged_model/
+outputs/
+*.gguf
+*.bin
+*.safetensors
+
+# Local tooling & secrets
+.DS_Store
+.env
+wandb/
+.pytest_cache/
+
+# Datasets & privacy (do not commit raw or restricted data)
+data/
+*.jsonl
+
+# Model weights, checkpoints, adapters & GGUF artifacts
+artifacts/
+checkpoints/
+adapters/
+merged_model/
+outputs/
+*.gguf
+*.bin
+*.safetensors
+
+# Local tooling & secrets
+.DS_Store
+.env
+wandb/
+.pytest_cache/
