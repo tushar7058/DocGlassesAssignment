@@ -2,6 +2,8 @@
 
 An end-to-end, reproducible prototype that converts doctor–patient conversations into structured 5-field JSON clinical notes (`chief_complaint`, `history`, `medications`, `assessment`, `plan`) using `Qwen/Qwen2.5-1.5B-Instruct`, Unsloth 4-bit QLoRA fine-tuning, strict evaluation, and local GGUF `Q4_K_M` serving.
 
+[Download the trained QLoRA adapter on Hugging Face](https://huggingface.co/tushark09/docglasses-qwen2.5-1.5b-qlora) · [Evaluation results](results/evaluation_results.json) · [Error analysis](results/hallucination_analysis.md)
+
 ## Setup
 
 ### 1. Local Environment (Data Prep, Evaluation, Local Serving, Tests)
@@ -11,6 +13,16 @@ cd docglasses-clinical-llm  # from the Git repository root
 uv sync --frozen --inexact
 uv pip install ipykernel
 .venv/bin/python -m pytest -q
+```
+
+#### Download the adapter without retraining
+
+The adapter requires the Qwen2.5-1.5B-Instruct base model. Run this from the project directory after setup to get the exact adapter used for evaluation. Skip this step if you plan to train your own adapter in notebook 03.
+
+```bash
+.venv/bin/hf download tushark09/docglasses-qwen2.5-1.5b-qlora \
+  --revision f028b4afff6581bd9403565f875f07cfd549ebd9 \
+  --local-dir artifacts/qlora_adapter
 ```
 
 ### 2. Notebook Execution Order
