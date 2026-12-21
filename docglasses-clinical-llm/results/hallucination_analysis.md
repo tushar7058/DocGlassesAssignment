@@ -43,6 +43,16 @@ I compared claims with the dialogue, allowing paraphrases that preserved meaning
 - **Base** — “Recommend the pneumococcal vaccine to prevent pneumonia.” No speaker makes this recommendation.
 - **Moderate** — Both notes blur the distinction between reported history and an agreed plan.
 
+## Additional fine-tuned examples selected for the README
+
+### Invented dose and frequency — enc_bf973e4af533
+
+The patient says “No. I had to stop taking it. It gave me diarrhea.” The doctor names Prevacid. The prediction adds “20 mg q.d.” without any discussion of dose or schedule. The discontinuation is supported, but the invented regimen could be copied into a medication history.
+
+### Invented symptom denial — enc_3eb77c57c3b7
+
+The patient says “It went well. I was in for a follow up.” The prediction says “He denies any significant cardiac symptoms.” A positive account of a visit does not establish that a symptom review occurred. The note also assigns an unsupported age and sex.
+
 ## Review priorities
 
 Check the source for every proposed action, medication route and diagnosis. Compare structured fields with the narrative for contradictions. Preserve uncertainty, laterality and timing. Track these errors separately from JSON validity and ROUGE-L.

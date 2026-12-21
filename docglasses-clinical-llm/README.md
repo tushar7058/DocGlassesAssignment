@@ -15,6 +15,12 @@ uv pip install ipykernel
 .venv/bin/python -m pytest -q
 ```
 
+To check the submitted scores without a GPU, run the command below before regenerating predictions. It downloads the pinned public dataset to a temporary directory, checks split membership and test order, and re-scores all 400 saved predictions. It leaves the submitted results unchanged.
+
+```bash
+.venv/bin/python verify_results.py
+```
+
 #### Download the adapter without retraining
 
 The adapter requires the Qwen2.5-1.5B-Instruct base model. Run this from the project directory after setup to get the exact adapter used for evaluation. Skip this step if you plan to train your own adapter in notebook 03.
@@ -81,24 +87,36 @@ The data comes from [Ben Abacha, Yim, Fan and Lin (EACL 2023)](https://aclanthol
 
 ## Training settings
 
-Unsloth trained a 4-bit QLoRA adapter for two epochs on a Tesla T4. Rank and alpha were both 16, with zero dropout. The run used a learning rate of 0.0002, cosine decay, 10 warmup steps, paged 8-bit AdamW, weight decay 0.01 and seed 42. A batch of two with four accumulation steps gave an effective batch of eight. The sequence limit was 2,048 tokens. Training took 486.8 seconds with a peak allocation of 7,407.68 MiB.
+Unsloth trained a 4-bit QLoRA adapter on `Qwen/Qwen2.5-1.5B-Instruct` over two epochs on a Tesla T4. Rank and alpha were both 16, with zero dropout. The run used a learning rate of 0.0002, cosine decay, 10 warmup steps, paged 8-bit AdamW, weight decay 0.01 and seed 42. A batch of two with four accumulation steps gave an effective batch of eight. The sequence limit was 2,048 tokens. Training took 486.8 seconds with a peak training VRAM allocation of 7,407.68 MiB (7,786 MiB reserved).
 
 ## Results
 
-The [evaluation results](results/evaluation_results.json) cover the same held-out encounters before GGUF conversion. See the [five-case error review](results/hallucination_analysis.md) for unsupported claims and omissions.
+The [evaluation results](results/evaluation_results.json) cover the same held-out encounters before GGUF conversion. See the [paired error review](results/hallucination_analysis.md) for unsupported claims and omissions.
 
 | Metric | Base model | Fine-tuned model |
 |---|---:|---:|
 | Test examples | 200 | 200 |
 | Valid JSON with all five fields | 109/200 (54.5%) | 197/200 (98.5%) |
 | Mean ROUGE-L (`rouge-score==0.1.2`) | 0.245028 | 0.680491 |
-| Peak VRAM | Unreported | 6,382.21 MiB |
+| Peak evaluation VRAM | Unrecorded on MPS | 6,382.21 MiB |
 
 ### Error analysis
 
-Fine-tuning reduced invalid notes from 91 to 3. All three remaining failures ended inside a history string. Valid notes still contained errors. In the [five paired cases](results/hallucination_analysis.md), the base model invented follow-up instructions and a diagnosis. The adapter added unsupported demographic details, changed symptom timing and placed a completed vaccination in the plan. It also described medication use in history while marking medications unmentioned.
+Fine-tuning reduced invalid notes from 91 to 3. All three remaining failures ended inside a history string. Valid notes still contained errors. In the [paired review](results/hallucination_analysis.md), the base model invented follow-up instructions and a diagnosis. The adapter added unsupported demographic details, changed symptom timing and placed a completed vaccination in the plan. It also described medication use in history while marking medications unmentioned.
 
 The missing-information phrase accounted for 80.1% of fields in valid fine-tuned notes. Repeated wording can raise ROUGE-L even when important details are missing. A reviewer should check timing, medications and proposed actions against the dialogue.
+
+#### Five invented facts in fine-tuned predictions
+
+Each quotation comes from a saved test prediction. The encounter IDs link the examples to the [raw outputs](results/evaluation_results.json). These cases were selected to illustrate errors, so they cannot establish how often hallucinations occur.
+
+| Encounter | Model wording | What the dialogue supports |
+|---|---|---|
+| `enc_bf973e4af533` | “Prevacid 20 mg q.d.” | The patient stopped Prevacid because of diarrhea. Neither dose nor frequency was given. |
+| `enc_82d2caafe184` | “Ativan IV sedation because she was very agitated” | The speakers confirm sedation with Ativan. They give no route and never describe agitation. |
+| `enc_94a7b645e1ee` | “bilateral hip pain for approximately two years” | Only the right hip had hurt for two years. Left hip pain began recently. |
+| `enc_eadf2df0c246` | “a 52-year-old Hispanic female who lives at home” | The family member discusses medicine bottles. Age, ethnicity and living arrangements are unspecified. |
+| `enc_3eb77c57c3b7` | “He denies any significant cardiac symptoms.” | The patient says a follow-up went well. No one asks about current symptoms or records a denial. |
 
 ### Local GGUF comparison
 
@@ -134,6 +152,10 @@ The returned note passed schema validation but omitted the home destination.
   "plan": "Not mentioned in the conversation."
 }
 ```
+
+## What I would change with a week and a larger GPU
+
+I would review a sample of training pairs to flag reference details that the dialogue never mentions, especially doses and patient demographics. I would then train a 7B model on the corrected data and compare it with the 1.5B model trained on the same examples. I would use the validation set to tune the generation limit and test whether constrained JSON decoding prevents incomplete notes. On a fresh held-out sample, I would compare unsupported claims, omissions and local inference latency alongside JSON validity and ROUGE-L.
 
 ## Reproducibility and assistance
 
