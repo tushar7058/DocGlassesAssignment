@@ -11,6 +11,8 @@ dependencies = [
     "pytest>=8.0.0",
     "requests>=2.32.0",
     "rouge-score>=0.1.2",
+    "torch>=2.14.1",
+    "transformers>=5.18.0",
     "uvicorn>=0.30.0",
 ]
 
