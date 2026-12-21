@@ -29,7 +29,7 @@ DATASET_INFO: dict[str, str] = {
 }
 
 MTS_DIALOG_BASE_URL = (
-    "https://raw.githubusercontent.com/abachaa/MTS-Dialog/main/Main-Dataset"
+    f"https://raw.githubusercontent.com/abachaa/MTS-Dialog/{DATASET_INFO['commit_sha']}/Main-Dataset"
 )
 MTS_DIALOG_FILES: dict[str, str] = {
     "train": "MTS-Dialog-TrainingSet.csv",

@@ -50,3 +50,7 @@ outputs/
 .env
 wandb/
 .pytest_cache/
+
+# Local adapter exports
+/qlora_adapter/
+/qlora_adapter.zip

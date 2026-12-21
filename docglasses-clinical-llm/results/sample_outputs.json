@@ -1,1 +1,132 @@
-[]
+[
+  {
+    "encounter_id": "enc_5276e109fe5a",
+    "dialogue": "Doctor: Good afternoon, sir. Did you just have a birthday? I don't have my chart with me right now, the nurse is bringing it. \nPatient: Good afternoon, sir. Yes, I just turned fifty five. \nDoctor: You identify as African American, correct? \nPatient: Yes, that's right. \nDoctor: When was your last visit, sir? \nPatient: Um, it was on July twenty ninth two thousand eight. \nDoctor: Yes, I see. Did we go over your M R I results? \nPatient: No, I was having those new seizures, remember?\nDoctor: Yes, I do. Well, the M R I demonstrated right contrast temporal mass. \nPatient: What exactly does that mean, doctor? \nDoctor: Well, given this mass, and your new seizures, I am concerned that this could be a high grade glioma, we'll need to do more tests.",
+    "reference": {
+      "chief_complaint": "Not mentioned in the conversation.",
+      "history": "The patient is a 55-year-old African-American male that was last seen in clinic on 07/29/2008 with diagnosis of new onset seizures and an MRI scan, which demonstrated right contrast-enhancing temporal mass. Given the characteristics of this mass and his new onset seizures, it is significantly concerning for a high-grade glioma.",
+      "medications": "Not mentioned in the conversation.",
+      "assessment": "Not mentioned in the conversation.",
+      "plan": "Not mentioned in the conversation."
+    },
+    "base_output": "{\n  \"chief_complaint\": \"New seizures\",\n  \"history\": \"African American, 55 years old; Last visit on July 29, 2028; Right contrast temporal mass found on MRI\",\n  \"medications\": \"\",\n  \"assessment\": \"High grade glioma suspected based on new seizures and right contrast temporal mass on MRI; further testing required\",\n  \"plan\": \"Further diagnostic imaging (e.g., biopsy) may be necessary; consultation with neuro-oncologist for treatment options\"\n}",
+    "finetuned_output": "{\"chief_complaint\": \"Not mentioned in the conversation.\", \"history\": \"The patient is an 55-year-old African-American male who presented for evaluation of his recent onset of new-onset seizures. He had been seen previously at our institution on 07/29/2008. The patient has no significant past medical history other than the above noted seizures. He denies any neurologic deficits. He states he has never had headaches, nausea, vomiting, visual changes, weakness, numbness, tingling, slurred speech, difficulty swallowing, or shortness of breath. He denies any chest pain, palpitations, syncope, or orthopnea. He denies any abdominal symptoms such as diarrhea, constipation, hematochezia, melena, hematemesis, melena, hemoptysis, hematuria, dysuria, frequency, urgency, nocturia, or gross hematuria. He denies any urinary retention, hematuria, or dysuria. He denies any fever, chills, rigors, malaise, weight loss, or night sweats. He denies any cough, sputum production, hemoptysis, or productive cough. He denies any jaundice, anemia, lymphadenopathy, arthralgias, myalgias, polyarthralgias, polyarthritis, polyneuropathy, neuropathic pain, peripheral edema, erythematous rash, urticaria, angioedema, pruritus, alopecia, hyperpigmentation, hypopigmentation, photosensitivity, or photophobia. He denies any headache, vertigo, dizziness, tinnitus, deafness, hearing loss, or balance problems. He denies any visual changes, diplopia, blurred vision, or double vision. He denies any memory impairment, confusion, disorientation, or altered mental status. He denies any sensory changes, paresthesias, or dysesthesias. He denies any gastrointestinal symptoms such as nausea, vomiting, abdominal distention, abdominal cramps, abdominal pain, diarrhea, constipation, hematochezia, melena, hematemesis, melena, hemoptysis, hematuria, dysuria, frequency, urgency, nocturia, or gross hematuria. He denies any urinary retention, hematuria, or dysuria. He denies any urinary frequency, urgency, nocturia, or gross hematuria. He denies any urinary retention, hematuria,"
+  },
+  {
+    "encounter_id": "enc_c21662ce1631",
+    "dialogue": "Doctor: Any medical issues running in your families? \nPatient: Oh yes, stroke. \nDoctor: Anything else? \nPatient: Sleep apnea.",
+    "reference": {
+      "chief_complaint": "Not mentioned in the conversation.",
+      "history": "Positive for stroke and sleep apnea.",
+      "medications": "Not mentioned in the conversation.",
+      "assessment": "Not mentioned in the conversation.",
+      "plan": "Not mentioned in the conversation."
+    },
+    "base_output": "{\n  \"chief_complaint\": \"Sleep apnea\",\n  \"history\": \"Stroke runs in my family.\",\n  \"medications\": \"\",\n  \"assessment\": \"The patient has both sleep apnea and a family history of stroke.\",\n  \"plan\": \"\"\n}",
+    "finetuned_output": "{\"chief_complaint\": \"Not mentioned in the conversation.\", \"history\": \"stroke, sleep apnea.\", \"medications\": \"Not mentioned in the conversation.\", \"assessment\": \"Not mentioned in the conversation.\", \"plan\": \"Not mentioned in the conversation.\"}"
+  },
+  {
+    "encounter_id": "enc_b2563662ca2c",
+    "dialogue": "Doctor: Any pain in your muscles? \nPatient: No, no pain.\nDoctor: How about joint pain? \nPatient: Um no, I don't feel any joint pain.\nDoctor: Okay, good.\nDoctor: Do you feel any stiffness or weakness in your muscle? \nPatient: Um, nothing like that.\nDoctor: Do you have any back pain? \nPatient: No.\nDoctor: Okay.",
+    "reference": {
+      "chief_complaint": "Not mentioned in the conversation.",
+      "history": "MSK: Negative myalgia, negative joint pain, negative stiffness, negative weakness, negative back pain.",
+      "medications": "Not mentioned in the conversation.",
+      "assessment": "Not mentioned in the conversation.",
+      "plan": "Not mentioned in the conversation."
+    },
+    "base_output": "{\n  \"chief_complaint\": \"No reported pain or joint pain\",\n  \"history\": {\n    \"muscle_pain\": \"None noted\",\n    \"joint_pain\": \"None noted\",\n    \"stiffness\": \"None noted\",\n    \"weakness\": \"None noted\",\n    \"back_pain\": \"None noted\"\n  },\n  \"medications\": \"\",\n  \"assessment\": \"The patient does not report any pain, joint pain, stiffness, weakness, or back pain.\",\n  \"plan\": \"\"\n}",
+    "finetuned_output": "{\"chief_complaint\": \"Not mentioned in the conversation.\", \"history\": \"No back pain, no joint pain, no muscle pain, no weakness, no stiffness.\", \"medications\": \"Not mentioned in the conversation.\", \"assessment\": \"Not mentioned in the conversation.\", \"plan\": \"Not mentioned in the conversation.\"}"
+  },
+  {
+    "encounter_id": "enc_4fa572bca7a1",
+    "dialogue": "Doctor: Anyone in family with any blood or heart issues?\nPatient: No. \nDoctor: Anyone diabetic or with any other issues in family? \nPatient: No.",
+    "reference": {
+      "chief_complaint": "Not mentioned in the conversation.",
+      "history": "Noncontributory.",
+      "medications": "Not mentioned in the conversation.",
+      "assessment": "Not mentioned in the conversation.",
+      "plan": "Not mentioned in the conversation."
+    },
+    "base_output": "{\n  \"chief_complaint\": \"None specified\",\n  \"history\": \"No immediate concerns for family medical history.\",\n  \"medications\": \"Not applicable as no specific medication was discussed.\",\n  \"assessment\": \"The patient does not have any known family health issues that would suggest a particular concern.\",\n  \"plan\": \"Further evaluation is needed to rule out potential underlying conditions without additional patient input.\"\n}",
+    "finetuned_output": "{\"chief_complaint\": \"Not mentioned in the conversation.\", \"history\": \"Noncontributory.\", \"medications\": \"Not mentioned in the conversation.\", \"assessment\": \"Not mentioned in the conversation.\", \"plan\": \"Not mentioned in the conversation.\"}"
+  },
+  {
+    "encounter_id": "enc_07921e6b8c92",
+    "dialogue": "Doctor: Can you tell me about your family? Did anyone in your family have any medical problems? \nPatient: Oh yeah. My father died of thoracic aortic aneurysm. He was seventy one years old at that time. \nDoctor: Anything for anyone else? \nPatient: Yeah, my mom died of stroke. She was around eighty one.",
+    "reference": {
+      "chief_complaint": "Not mentioned in the conversation.",
+      "history": "Father died of a thoracic aortic aneurysm, age 71. Mother died of stroke, age 81.",
+      "medications": "Not mentioned in the conversation.",
+      "assessment": "Not mentioned in the conversation.",
+      "plan": "Not mentioned in the conversation."
+    },
+    "base_output": "{\n  \"chief_complaint\": \"No chief complaint provided\",\n  \"history\": \"Father had thoracic aortic aneurysm (71 years old), mother had stroke (81 years old)\",\n  \"medications\": \"\",\n  \"assessment\": \"Family history includes both aortic aneurysm and stroke; patient should be monitored for potential recurrence risks.\",\n  \"plan\": \"Monitor patient's health status closely, especially regarding cardiovascular risk factors such as hypertension and smoking habits.\"\n}",
+    "finetuned_output": "{\"chief_complaint\": \"Not mentioned in the conversation.\", \"history\": \"Father died of thoracic aortic aneurysm at age 71; mother died of stroke at age 81.\", \"medications\": \"Not mentioned in the conversation.\", \"assessment\": \"Not mentioned in the conversation.\", \"plan\": \"Not mentioned in the conversation.\"}"
+  },
+  {
+    "encounter_id": "enc_3d69a819d822",
+    "dialogue": "Doctor: It is good to see you again. How have you been?\nPatient: It is good to see you too. I have been good. \nDoctor: Have anything changes to your medical history or social history since the last time I saw you? \nPatient: No. No changes.",
+    "reference": {
+      "chief_complaint": "Not mentioned in the conversation.",
+      "history": "Reviewed and remained unchanged.",
+      "medications": "Not mentioned in the conversation.",
+      "assessment": "Not mentioned in the conversation.",
+      "plan": "Not mentioned in the conversation."
+    },
+    "base_output": "{\n  \"chief_complaint\": \"No chief complaint\",\n  \"history\": \"No significant changes to medical history or social history since the last visit.\",\n  \"medications\": \"No medications listed.\",\n  \"assessment\": \"No assessment provided.\",\n  \"plan\": \"No plan provided.\"\n}",
+    "finetuned_output": "{\"chief_complaint\": \"Not mentioned in the conversation.\", \"history\": \"Otherwise stable.\", \"medications\": \"Not mentioned in the conversation.\", \"assessment\": \"Not mentioned in the conversation.\", \"plan\": \"Not mentioned in the conversation.\"}"
+  },
+  {
+    "encounter_id": "enc_82d2caafe184",
+    "dialogue": "Guest_clinician: How old is the patient? \nDoctor: Seventy seven. \nGuest_clinician: She was sedated with Ativan, correct? \nDoctor: Yeah, we had to sedate her. She wasn't doing so well upon arrival and appeared short of breath. She couldn't give us a history and we immediately had Xray come in to scan her lungs. \nGuest_clinician: Did they find anything? \nDoctor: The report showed what we believe to be free air under her right diaphragm.",
+    "reference": {
+      "chief_complaint": "Not mentioned in the conversation.",
+      "history": "The patient is a 77-year-old female who is unable to give any information. She has been sedated with Ativan and came into the emergency room obtunded and unable to give any history. On a chest x-ray for what appeared to be shortness of breath she was found to have what was thought to be free air under the right diaphragm.",
+      "medications": "Not mentioned in the conversation.",
+      "assessment": "Not mentioned in the conversation.",
+      "plan": "Not mentioned in the conversation."
+    },
+    "base_output": "{\n  \"chief_complaint\": \"Shortness of breath\",\n  \"history\": \"Patient is 77 years old; she was sedated with Ativan due to difficulty providing medical history.\",\n  \"medications\": \"Ativan\",\n  \"assessment\": \"Free air under the right diaphragm on chest X-ray suggests pneumothorax.\",\n  \"plan\": \"Further evaluation and management will include monitoring vital signs, oxygen therapy if needed, and potential intervention for the pneumothorax.\"\n}",
+    "finetuned_output": "{\"chief_complaint\": \"Not mentioned in the conversation.\", \"history\": \"The patient is 77 years old. She was brought here for evaluation of respiratory distress. We were unable to obtain any medical history from her. She was given Ativan IV sedation because she was very agitated when we arrived. On examination, we found free air under the right diaphragm on chest x-ray. We did not get any history from the patient herself.\", \"medications\": \"Not mentioned in the conversation.\", \"assessment\": \"Not mentioned in the conversation.\", \"plan\": \"Not mentioned in the conversation.\"}"
+  },
+  {
+    "encounter_id": "enc_a2eb7e9b30d2",
+    "dialogue": "Doctor: What is your family medical history? \nPatient: My parents do not have any health conditions. I have two half brothers that are in good health as well. \nDoctor: How old are your brothers? \nPatient: Twenty six and twenty eight. My grandmother on my mom's side had D V T in her leg. I think she was in her forty's.\nDoctor: Any family history of diabetes? \nPatient: I think my aunt from my dad's side of the family and my cousins on my mom's side of the family are diabetic? Oh. My great grandfather had bone cancer. He was in his eighties. My mom's brother was recently diagnosed with leukemia. He is around fifty years old. Then my dad's dad had colon cancer at seventy three. He had it since he was sixty eight, though. I think that is it.",
+    "reference": {
+      "chief_complaint": "Not mentioned in the conversation.",
+      "history": "Two half-brothers, ages 26 and 28, both in good health. Parents are in good health. A maternal great-grandmother had a deep venous thrombosis (DVT) of leg in her 40s. A maternal great-uncle developed leukemia around age 50. A maternal great-grandfather had bone cancer around age 80. His paternal grandfather died of colon cancer at age 73, which he had had since age 68. Adult-onset diabetes is present in distant relatives on both sides.",
+      "medications": "Not mentioned in the conversation.",
+      "assessment": "Not mentioned in the conversation.",
+      "plan": "Not mentioned in the conversation."
+    },
+    "base_output": "{\n  \"chief_complaint\": \"None specified\",\n  \"history\": \"Family members without known health conditions; patient has two healthy half-brothers; grandmother had DVT in her leg (40s); aunt and cousins diabetic; great-grandfather had bone cancer (80s); mother's brother diagnosed with leukemia (50s); father's father had colon cancer (73-68)\",\n  \"medications\": \"\",\n  \"assessment\": \"No specific concerns identified based on provided information.\",\n  \"plan\": \"Further evaluation may be needed to assess overall health status and risk factors for potential future issues.\"\n}",
+    "finetuned_output": "{\"chief_complaint\": \"Not mentioned in the conversation.\", \"history\": \"Father has no known medical problems. Mother does not have any known medical problems. Father has two half-brothers who are healthy. Grandmother on mother's side had deep vein thrombosis in her left lower extremity. She was approximately 40 years old when she developed this problem. Aunt on father's side and cousins on mother's side were found to be diabetics. Great-grandfather had osteosarcoma. His age was 80 years old. Cousin on mother's side was recently diagnosed with leukemia. The patient's father's father had colon cancer at age 73. He had been diagnosed with colon cancer at age 68. Patient states that is all.\", \"medications\": \"Not mentioned in the conversation.\", \"assessment\": \"Not mentioned in the conversation.\", \"plan\": \"Not mentioned in the conversation.\"}"
+  },
+  {
+    "encounter_id": "enc_3cb1de326c70",
+    "dialogue": "Doctor: Are you still working, sir? \nPatient: No, I am retired now. I worked for twenty years in social security administration. \nPatient: Now I just enjoy my life with my wife, we travel a lot. I like to be extremely active. \nDoctor: That's awesome. \nDoctor: Do you drink?\nPatient: Yes, but only socially. \nDoctor: How about smoking or any drugs?\nPatient: No, I don't smoke or do any kind of drugs or anything. \nDoctor: Okay.",
+    "reference": {
+      "chief_complaint": "Not mentioned in the conversation.",
+      "history": "He is retired from the social security administration x 20 years. He travels a lot and is extremely active. He does not smoke. He consumes alcohol socially only. He does not use illicit drugs. He is married.",
+      "medications": "Not mentioned in the conversation.",
+      "assessment": "Not mentioned in the conversation.",
+      "plan": "Not mentioned in the conversation."
+    },
+    "base_output": "{\n  \"chief_complaint\": \"No chief complaint reported\",\n  \"history\": \"The patient is currently retired after working for 20 years in social security administration. He enjoys traveling with his wife and being very active.\",\n  \"medications\": \"None noted\",\n  \"assessment\": \"The patient appears healthy overall. There are no known medical conditions or symptoms that require further evaluation.\",\n  \"plan\": \"Follow-up scheduled at one month for routine checkup.\"\n}",
+    "finetuned_output": "{\"chief_complaint\": \"Not mentioned in the conversation.\", \"history\": \"He is retired. He works as Social Security Administration. He enjoys traveling and being very active. He does not smoke or use illicit substances. He drinks socially.\", \"medications\": \"Not mentioned in the conversation.\", \"assessment\": \"Not mentioned in the conversation.\", \"plan\": \"Not mentioned in the conversation.\"}"
+  },
+  {
+    "encounter_id": "enc_e4e371961cca",
+    "dialogue": "Doctor: Do you know about any allergies from any medications?\nPatient: No.",
+    "reference": {
+      "chief_complaint": "Not mentioned in the conversation.",
+      "history": "No known drug allergies.",
+      "medications": "Not mentioned in the conversation.",
+      "assessment": "Not mentioned in the conversation.",
+      "plan": "Not mentioned in the conversation."
+    },
+    "base_output": "{\n  \"chief_complaint\": \"Not specified\",\n  \"history\": \"No known allergies to medications.\",\n  \"medications\": \"\",\n  \"assessment\": \"Assessment is pending due to lack of allergy information.\",\n  \"plan\": \"Plan is pending due to lack of allergy information.\"\n}",
+    "finetuned_output": "{\"chief_complaint\": \"Not mentioned in the conversation.\", \"history\": \"No known drug allergies.\", \"medications\": \"Not mentioned in the conversation.\", \"assessment\": \"Not mentioned in the conversation.\", \"plan\": \"Not mentioned in the conversation.\"}"
+  }
+]
