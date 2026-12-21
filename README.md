@@ -9,7 +9,8 @@ An end-to-end, reproducible prototype that converts doctor–patient conversatio
 ### 1. Local Environment (Data Prep, Evaluation, Local Serving, Tests)
 
 ```bash
-cd docglasses-clinical-llm  # from the Git repository root
+git clone https://github.com/tushar7058/DocGlassesAssignment.git
+cd DocGlassesAssignment
 uv sync --frozen --inexact
 uv pip install ipykernel
 .venv/bin/python -m pytest -q

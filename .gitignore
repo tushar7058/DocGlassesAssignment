@@ -54,3 +54,6 @@ wandb/
 # Local adapter exports
 /qlora_adapter/
 /qlora_adapter.zip
+
+# Local compatibility paths for the original environment and native build
+/docglasses-clinical-llm/

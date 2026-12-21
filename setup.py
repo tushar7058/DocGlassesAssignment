@@ -118,8 +118,8 @@ def main() -> None:
     parser.add_argument(
         "--path",
         type=Path,
-        default=Path(PROJECT_NAME),
-        help=f"Target root directory (default: ./{PROJECT_NAME})",
+        default=Path.cwd(),
+        help=f"Target root directory (default: current directory)",
     )
     parser.add_argument(
         "--overwrite",
