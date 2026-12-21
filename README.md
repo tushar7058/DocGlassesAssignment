@@ -1,8 +1,19 @@
 # DocGlasses AI — Clinical Note Generation with a Small Open-Weight LLM
 
-An end-to-end, reproducible prototype that converts doctor–patient conversations into structured 5-field JSON clinical notes (`chief_complaint`, `history`, `medications`, `assessment`, `plan`) using `Qwen/Qwen2.5-1.5B-Instruct`, Unsloth 4-bit QLoRA fine-tuning, strict evaluation, and local GGUF `Q4_K_M` serving.
+This project turns a short doctor–patient conversation into a five-field JSON note. I fine-tuned Qwen2.5-1.5B-Instruct with Unsloth QLoRA, evaluated both models on the same 200 MTS-Dialog encounters and served the merged model locally with llama.cpp.
 
-[Download the trained QLoRA adapter on Hugging Face](https://huggingface.co/tushark09/docglasses-qwen2.5-1.5b-qlora) · [Evaluation results](results/evaluation_results.json) · [Error analysis](results/hallucination_analysis.md)
+**Start with [the recorded training and evaluation run](notebooks/03_qlora_finetuning.ipynb).** Valid notes increased from 109 to 197 out of 200. Mean ROUGE-L rose from 0.2450 to 0.6805. The [five invented facts](#five-invented-facts-in-fine-tuned-predictions) show where valid JSON still contained unsupported claims.
+
+[Download the adapter](https://huggingface.co/tushark09/docglasses-qwen2.5-1.5b-qlora) · [Compare ten outputs](results/sample_outputs.json) · [Review the experiment log](results/experiment_log.md) · [See a local request and response](#measured-local-example)
+
+## Notebook guide
+
+| Step | Notebook | What to review |
+|---|---|---|
+| 01 | [Dataset preparation](notebooks/01_dataset_preparation.ipynb) | Source, field mapping, split sizes and overlap checks |
+| 02 | [Base model evaluation](notebooks/02_base_model_evaluation.ipynb) | Baseline predictions and scores on Apple MPS |
+| 03 | [QLoRA training and evaluation](notebooks/03_qlora_finetuning.ipynb) | Colab training losses, adapter reload, held-out scores and downloads |
+| Optional | [Evaluate an existing adapter](notebooks/04_model_evaluation.ipynb) | Repeat the evaluation without training. The original results are in 03. |
 
 ## Setup
 
@@ -32,14 +43,13 @@ The adapter requires the Qwen2.5-1.5B-Instruct base model. Run this from the pro
   --local-dir artifacts/qlora_adapter
 ```
 
-### 2. Notebook Execution Order
+### 2. Reproduce the experiment
 
-Run notebook cells with `notebooks/` as the working directory. Use the local environment as a Jupyter kernel for 01 and 02. The recorded baseline used MPS. For Colab, notebook 03 clones this repository and changes directories. The setup cell rebuilds missing splits from the pinned dataset. Keep the baseline evaluation_results.json in results/ before running adapter evaluation. Download the adapter and results before ending the session. Run the evaluation section of 03 or the equivalent 04 once. A new runtime for 04 needs the same dependencies, working directory, test split and extracted adapter.
+1. **Local preparation and baseline.** Open notebooks 01 and 02 with the project kernel and `notebooks/` as the working directory. Run 01 first. The baseline supports MPS, CUDA and CPU.
+2. **Training and evaluation.** Open [notebook 03 in Colab](https://colab.research.google.com/github/tushar7058/DocGlassesAssignment/blob/main/notebooks/03_qlora_finetuning.ipynb) with a GPU runtime. It clones the repository, prepares missing splits and uses the committed baseline for paired comparisons. To compare with your own baseline, copy your local `results/evaluation_results.json` into the cloned `results/` directory before evaluation.
+3. **Save your run.** Section 8 evaluates the reloaded adapter. Section 9 downloads the adapter ZIP and both result files. Extract the ZIP into `artifacts/qlora_adapter/` before local export.
 
-1. `notebooks/01_dataset_preparation.ipynb` — Inspects `MTS-Dialog`, verifies licence & schema, groups by encounter, enforces zero cross-split leakage, and writes `data/processed/{train,validation,test}.jsonl` + `results/data_profile.json`.
-2. `notebooks/02_base_model_evaluation.ipynb` (MPS, CUDA or CPU) — Evaluates untouched `Qwen/Qwen2.5-1.5B-Instruct` on `data/processed/test.jsonl`.
-3. `notebooks/03_qlora_finetuning.ipynb` (GPU / Colab T4) — Fine-tunes with Unsloth 4-bit NF4 QLoRA on `train.jsonl` only, saving adapter and telemetry to `artifacts/qlora_adapter/`.
-4. `notebooks/04_model_evaluation.ipynb` (GPU / Colab) — Evaluates the fine-tuned adapter on the identical `test.jsonl` and decoding settings.
+To evaluate a downloaded adapter instead, run 01 and follow the prerequisites in 04. The repository already includes baseline predictions.
 
 ### 3. GGUF Conversion & Local Serving (`127.0.0.1`)
 
